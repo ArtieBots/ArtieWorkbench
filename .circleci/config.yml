@@ -1,0 +1,78 @@
+version: 2.1
+
+# Artie Workbench is a PyQt application. It builds no images, and its GUI cannot be
+# meaningfully driven in CI, so this pipeline checks the things that do break silently:
+# that the package installs from its declared dependencies, and that every module
+# imports.
+#
+# The import check matters more than it looks. Workbench drives Artie Tool as a
+# subprocess, so a missing dependency does not show up until someone clicks a button.
+
+executors:
+  small-ubuntu-executor:
+    machine:
+      image: ubuntu-2404:2026.05.1
+    resource_class: medium
+
+jobs:
+  check-package:
+    executor: small-ubuntu-executor
+    steps:
+      - checkout
+      - run:
+          name: Install Dependencies
+          command: |
+            sudo apt-get update
+            sudo apt-get install -y python3 python3-pip python3-venv
+            # PyQt6 needs these to import at all on a headless machine.
+            sudo apt-get install -y libegl1 libgl1 libxkbcommon-x11-0 libdbus-1-3 \
+                                    libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 \
+                                    libxcb-shape0 libxcb-xinerama0
+      - run:
+          name: Install Artie Workbench
+          # artietool and the ArDK libraries are not on a package index yet, so they come
+          # from git; everything else resolves from pyproject.toml as normal.
+          command: |
+            python3 -m venv /tmp/venv
+            /tmp/venv/bin/pip install \
+              "artie-util @ git+https://github.com/ArtieBots/ArDK.git@main#subdirectory=libraries/artie-util" \
+              "artie-service-client @ git+https://github.com/ArtieBots/ArDK.git@main#subdirectory=libraries/artie-service-client" \
+              "artie-tooling @ git+https://github.com/ArtieBots/ArDK.git@main#subdirectory=libraries/artie-tooling" \
+              "artietool @ git+https://github.com/ArtieBots/ArtieTool.git@main" \
+              .
+      - run:
+          name: Import Every Module
+          # Offscreen so Qt does not need a display.
+          command: |
+            QT_QPA_PLATFORM=offscreen /tmp/venv/bin/python - <<'PY'
+            import importlib, pkgutil
+            import workbench
+
+            failed = []
+            for mod in pkgutil.walk_packages(workbench.__path__, prefix="workbench."):
+                try:
+                    importlib.import_module(mod.name)
+                except Exception as e:
+                    failed.append((mod.name, e))
+
+            for name, err in failed:
+                print(f"FAILED {name}: {err!r}")
+            assert not failed, f"{len(failed)} module(s) failed to import"
+            print("every module imported")
+            PY
+      - run:
+          name: Artie Tool Is Reachable
+          # Workbench invokes Artie Tool as a subprocess through this command prefix. If
+          # the dependency is missing or the entry point moved, this is where it shows.
+          command: |
+            QT_QPA_PLATFORM=offscreen /tmp/venv/bin/python -c "
+            import subprocess
+            from workbench.comms.tool import ARTIE_TOOL_CMD
+            print('invoking:', ARTIE_TOOL_CMD)
+            subprocess.run(ARTIE_TOOL_CMD + ['workspace', 'status'], check=True)
+            "
+
+workflows:
+  artieworkbench-check:
+    jobs:
+      - check-package
