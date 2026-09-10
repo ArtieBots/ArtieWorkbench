@@ -1,0 +1,32 @@
+# ArtieWorkbench - Agent Guidelines
+
+## Overview
+
+`ArtieWorkbench` provides a graphical user interface for configuring, deploying, and operating an Artie Framework robot.
+It builds on top of `ArtieTool` and offers experiment‑management, status monitoring and tele‑operation panels.
+
+## Main Modules
+
+- `workbench/gui/` - Qt widgets, windows and utilities.
+- `workbench/comms/` - abstraction over the Artie services (serial, RPC).
+- `workbench/model/` - settings and persistent configuration.
+- `workbench/util/` - logging, error handling and helper functions.
+
+## Typical Workflow
+
+1. `pip install artieworkbench` followed by `artie-workbench` to launch the GUI.
+2. Use the **Deploy** tab to run `artie-tool workspace sync` and `artie-tool deploy ...`.
+3. Use the **Experiment** tab to start/stop experiments and view logs.
+4. Use the **Hardware** tab for low‑level control (servos, LEDs, etc.).
+
+## Development
+
+- UI is built with Qt (PyQt6). Follow the Qt style guidelines. TODO: Update to Qt6
+- Keep GUI logic separate from communication logic; UI classes should call `workbench/comms/*`.
+- Add unit tests for non‑GUI logic in `workbench/util/` and `workbench/model/`.
+
+## Contribution Guidelines
+
+- Update `docs/contributing/artie-workbench-contributions.md` for any new feature.
+- Ensure new widgets are added to the appropriate window layout.
+- Maintain compatibility with the same Python version as `ArtieTool`.
