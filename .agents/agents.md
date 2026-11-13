@@ -7,10 +7,10 @@ It builds on top of `ArtieTool` and offers experiment‑management, status monit
 
 ## Main Modules
 
-- `workbench/gui/` - Qt widgets, windows and utilities.
-- `workbench/comms/` - abstraction over the Artie services (serial, RPC).
-- `workbench/model/` - settings and persistent configuration.
-- `workbench/util/` - logging, error handling and helper functions.
+- `artieworkbench/gui/` - Qt widgets, windows and utilities.
+- `artieworkbench/comms/` - abstraction over the Artie services (serial, RPC).
+- `artieworkbench/model/` - settings and persistent configuration.
+- `artieworkbench/util/` - logging, error handling and helper functions.
 
 ## Typical Workflow
 
@@ -21,9 +21,11 @@ It builds on top of `ArtieTool` and offers experiment‑management, status monit
 
 ## Development
 
-- UI is built with Qt (PyQt6). Follow the Qt style guidelines. TODO: Update to Qt6
-- Keep GUI logic separate from communication logic; UI classes should call `workbench/comms/*`.
-- Add unit tests for non‑GUI logic in `workbench/util/` and `workbench/model/`.
+- UI is built with Qt 6 through PySide6 (not PyQt, whose GPL licence would not fit Workbench's
+  LGPL). Use `QtCore.Signal` / `QtCore.Slot`, and never touch widgets from a non-GUI thread:
+  emit a signal instead. Follow the Qt style guidelines.
+- Keep GUI logic separate from communication logic; UI classes should call `artieworkbench/comms/*`.
+- Add unit tests for non‑GUI logic in `artieworkbench/util/` and `artieworkbench/model/`.
 
 ## Contribution Guidelines
 

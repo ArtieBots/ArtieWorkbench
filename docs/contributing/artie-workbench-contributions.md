@@ -7,8 +7,9 @@ to Artie Workbench.
 
 ## Overview of Artie Workbench
 
-Artie Workbench is a graphical user interface (GUI) application written in
-PyQt. Its purpose is to provide a nice user interface for administering
+Artie Workbench is a graphical user interface (GUI) application written with
+Qt 6 through PySide6 (Qt for Python). PySide6 is LGPL, like Workbench; PyQt is
+GPL, so do not reintroduce it. Its purpose is to provide a nice user interface for administering
 Arties.
 
 ### Design Philosophy of Artie Workbench

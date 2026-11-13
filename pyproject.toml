@@ -1,21 +1,50 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "artieworkbench"
+# The version is the VERSION file at this repository's root, which Artie Tool also reads
+# as this component's version.
+dynamic = ["version"]
+description = "The graphical application for setting up, deploying to and driving an Artie robot."
 readme = "README.md"
-version = "0.0.1"
-requires-python = ">=3.10"
-license = { text = "LGPL-3.0-or-later" }
+requires-python = ">=3.11"
+license = "LGPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Max Strange" }]
+keywords = ["artie", "robotics", "developmental-robotics", "gui", "qt"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering",
+]
 dependencies = [
     "artie-tooling>=0.0.1",
-    # Workbench drives Artie Tool under the hood, invoking the `artie-tool` console
-    # script that this dependency installs.
+    # Workbench drives Artie Tool under the hood, invoking it as `python -m artietool.cli`
+    # with its own interpreter, which this dependency makes importable.
     "artietool>=0.0.1",
-    "PyQt6>=6.7.1",
+    # Qt for Python, under the LGPL like Workbench itself. Essentials is QtCore, QtGui and
+    # QtWidgets - all Workbench uses - without the much larger add-on modules.
+    "PySide6-Essentials>=6.7",
     "pyserial>=3.5",
 ]
 
 [project.scripts]
-artie-workbench = "workbench.workbench:main"
+artie-workbench = "artieworkbench.workbench:main"
+
+[project.urls]
+Homepage = "https://github.com/ArtieBots/Artie"
+Documentation = "https://github.com/ArtieBots/ArtieWorkbench/tree/main/docs"
+Source = "https://github.com/ArtieBots/ArtieWorkbench"
+Issues = "https://github.com/ArtieBots/ArtieWorkbench/issues"
+
+[tool.setuptools.dynamic]
+version = { file = "VERSION" }
+
+[tool.setuptools.packages.find]
+include = ["artieworkbench*"]

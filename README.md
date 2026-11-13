@@ -10,7 +10,7 @@ pip install artieworkbench
 artie-workbench
 ```
 
-Licensed LGPL-3.0-or-later - see [License](./License). The rest of the Artie ecosystem
+Licensed LGPL-3.0-or-later - see [LICENSE](https://github.com/ArtieBots/ArtieWorkbench/blob/main/LICENSE). The rest of the Artie ecosystem
 is MIT (except the Yocto builds, which are a cesspool of licensing).
 
 ## About Artie
