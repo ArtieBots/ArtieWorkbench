@@ -41,7 +41,7 @@ class InstallThread(QtCore.QThread):
             hw_file.flush()
             hw_file.close()
 
-            self.log_message_signal.emit("Starting installation with artie-tool.py...")
+            self.log_message_signal.emit("Starting installation with Artie Tool...")
             with tool.ArtieToolInvoker(self.config, logging_handler=loghandler.ThreadLogHandler(self.log_message_signal)) as artie_tool:
                 err = artie_tool.install(hw_file.name)
                 if err:
@@ -54,7 +54,7 @@ class InstallThread(QtCore.QThread):
                     return
 
                 if not success:
-                    self.failure_signal.emit(Exception("artie-tool.py reported an error."))
+                    self.failure_signal.emit(Exception("Artie Tool reported an error."))
                     return
 
     def run(self):
@@ -72,7 +72,7 @@ class InstallThread(QtCore.QThread):
             self.failure_signal.emit(e)
 
 class InstallPage(QtWidgets.QWizardPage):
-    """Page that runs the artie-tool.py install command"""
+    """Page that runs the artie-tool install command"""
 
     def __init__(self, config: artie_profile.ArtieProfile):
         super().__init__()

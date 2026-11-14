@@ -31,7 +31,7 @@ class TestThread(QtCore.QThread):
                     return
 
                 if not success:
-                    self.failure_signal.emit(Exception("artie-tool.py reported an error."))
+                    self.failure_signal.emit(Exception("Artie Tool reported an error."))
                     return
 
             self.success_signal.emit()
@@ -39,7 +39,7 @@ class TestThread(QtCore.QThread):
             self.failure_signal.emit(e)
 
 class TestPage(QtWidgets.QWizardPage):
-    """Page that runs the artie-tool.py test all-hw command"""
+    """Page that runs the artie-tool test all-hw command"""
 
     def __init__(self, config: artie_profile.ArtieProfile):
         super().__init__()
