@@ -142,7 +142,7 @@ class DeployChartDialog(QtWidgets.QDialog):
         self.chart_list.currentItemChanged.connect(self._on_chart_selected)
     
     def _load_available_charts(self):
-        """Load available Helm charts from artie-tool.py"""
+        """Load available Helm charts from Artie Tool"""
         artie_tool = tool.ArtieToolInvoker(self.current_profile)
         err, deployment_names = artie_tool.list_deployments()
         if err:

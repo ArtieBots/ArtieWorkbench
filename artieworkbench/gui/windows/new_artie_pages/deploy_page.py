@@ -31,7 +31,7 @@ class DeployThread(QtCore.QThread):
                     return
 
                 if not success:
-                    self.failure_signal.emit(Exception("artie-tool.py reported an error."))
+                    self.failure_signal.emit(Exception("Artie Tool reported an error."))
                     return
 
             self.success_signal.emit()
@@ -39,7 +39,7 @@ class DeployThread(QtCore.QThread):
             self.failure_signal.emit(e)
 
 class DeployPage(QtWidgets.QWizardPage):
-    """Page that runs the artie-tool.py deploy base command"""
+    """Page that runs the artie-tool deploy base command"""
 
     def __init__(self, config: artie_profile.ArtieProfile):
         super().__init__()
