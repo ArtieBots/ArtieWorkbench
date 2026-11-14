@@ -32,3 +32,5 @@ It builds on top of `ArtieTool` and offers experiment‑management, status monit
 - Update `docs/contributing/artie-workbench-contributions.md` for any new feature.
 - Ensure new widgets are added to the appropriate window layout.
 - Maintain compatibility with the same Python version as `ArtieTool`.
+- Releases reach PyPI only through CI: push a tag `v<version>` matching `VERSION`. See
+  https://github.com/ArtieBots/ArDK/blob/main/docs/contributing/publishing-to-pypi.md. Never upload by hand.
