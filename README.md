@@ -10,8 +10,9 @@ pip install artieworkbench
 artie-workbench
 ```
 
-Licensed LGPL-3.0-or-later - see [LICENSE](https://github.com/ArtieBots/ArtieWorkbench/blob/main/LICENSE). The rest of the Artie ecosystem
-is MIT (except the Yocto builds, which are a cesspool of licensing).
+Licensed MIT - see [LICENSE](https://github.com/ArtieBots/ArtieWorkbench/blob/main/LICENSE), like the rest of the Artie
+ecosystem (except the Yocto builds, which are a cesspool of licensing). It uses Qt through
+PySide6, which is LGPL-3.0 and is installed as an ordinary dependency, not bundled.
 
 ## About Artie
 
