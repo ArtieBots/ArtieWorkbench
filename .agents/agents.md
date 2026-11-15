@@ -22,7 +22,7 @@ It builds on top of `ArtieTool` and offers experiment‑management, status monit
 ## Development
 
 - UI is built with Qt 6 through PySide6 (not PyQt, whose GPL licence would not fit Workbench's
-  LGPL). Use `QtCore.Signal` / `QtCore.Slot`, and never touch widgets from a non-GUI thread:
+  MIT licence; PySide6's LGPL does). Use `QtCore.Signal` / `QtCore.Slot`, and never touch widgets from a non-GUI thread:
   emit a signal instead. Follow the Qt style guidelines.
 - Keep GUI logic separate from communication logic; UI classes should call `artieworkbench/comms/*`.
 - Add unit tests for non‑GUI logic in `artieworkbench/util/` and `artieworkbench/model/`.
