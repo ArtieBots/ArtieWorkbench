@@ -5,6 +5,8 @@
 This document provides guidelines and best practices for contributing code
 to Artie Workbench.
 
+The requirements for Artie Workbench are in [Artie Workbench Requirements](../requirements/artie-workbench-requirements.md).
+
 ## Overview of Artie Workbench
 
 Artie Workbench is a graphical user interface (GUI) application written with
