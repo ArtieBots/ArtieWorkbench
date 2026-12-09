@@ -14,7 +14,7 @@ It builds on top of `ArtieTool` and offers experiment‑management, status monit
 
 ## Typical Workflow
 
-1. `pip install artieworkbench` followed by `artie-workbench` to launch the GUI.
+1. Install from source (not on PyPI yet), as the README shows, followed by `artie-workbench` to launch the GUI.
 2. Use the **Deploy** tab to run `artie-tool workspace sync` and `artie-tool deploy ...`.
 3. Use the **Experiment** tab to start/stop experiments and view logs.
 4. Use the **Hardware** tab for low‑level control (servos, LEDs, etc.).

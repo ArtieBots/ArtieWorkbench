@@ -5,8 +5,14 @@ Graphical interface for configuring and controlling an Artie.
 Artie Workbench is the application most people use to set up, deploy to, and drive
 an Artie robot. It uses Artie Tool underneath.
 
+Artie Workbench isn't on PyPI yet, so install Artie Tool from source first (keep its clone:
+Artie Tool is installed from it in editable mode), then Workbench:
+
 ```bash
-pip install artieworkbench
+git clone https://github.com/ArtieBots/ArtieTool.git
+cd ArtieTool
+pip install -r requirements.txt     # Artie Tool, plus the ArDK libraries it needs
+pip install git+https://github.com/ArtieBots/ArtieWorkbench.git
 artie-workbench
 ```
 
